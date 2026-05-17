@@ -12,40 +12,42 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import hatus.senai.receita.entity.Categoria;
 import hatus.senai.receita.entity.Recipe;
 import hatus.senai.receita.service.RecipeService;
 
-@RequestMapping("/receitas")
 @RestController
+@RequestMapping("/api/receitas") // Added /api to match the project specification
 public class RecipeController {
     
     @Autowired
     private RecipeService recipeService;
 
-    @GetMapping("/listar")
+    // Listar Receitas
+    @GetMapping
     public List<Recipe> getRecipes() {
         return recipeService.getAllRecipes();
+    }
+
+    // Buscar por ID
+    @GetMapping("/{id}")
+    public Recipe getRecipeById(@PathVariable Long id) {
+        return recipeService.getRecipeById(id);
+    }
+
+    // Criar Receita
+    @PostMapping
+    public Recipe saveRecipe(@RequestBody Recipe recipe) {
+        return recipeService.saveRecipe(recipe);
+    }
+
+    // Excluir Receita
+    @DeleteMapping("/{id}")
+    public void deleteRecipe(@PathVariable Long id) {
+        recipeService.deleteRecipe(id);
     }
 
     @GetMapping("/buscar")
     public List<Recipe> getRecipesByName(@RequestParam String nome) {
         return recipeService.getRecipesByName(nome);
     }
-
-    @GetMapping("/buscar/{id}")
-    public Recipe getRecipeById(@PathVariable Long id) {
-        return recipeService.getRecipeById(id);
-    }
-
-    @PostMapping("/salvar")
-    public Recipe saveRecipe(@RequestBody Recipe recipe) {
-        return recipeService.saveRecipe(recipe);
-    }
-
-    @DeleteMapping("/deletar/{id}")
-    public void deleteRecipe(@PathVariable Long id) {
-        recipeService.deleteRecipe(id);
-    }
-
 }
